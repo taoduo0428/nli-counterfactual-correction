@@ -1,0 +1,150 @@
+{
+  "variant": "top1_align",
+  "trainable_params": 360833,
+  "T0": 1.255433,
+  "T_E": 1.0,
+  "base_hash_verified_unchanged": true,
+  "total_updates": 840,
+  "duration_sec": 251.66,
+  "peak_vram_mb": 1540.5,
+  "base_select_metrics": {
+    "n": 10001,
+    "accuracy": 0.8804119588041196,
+    "macro_f1": 0.880384245942223,
+    "ece15": 0.008307551965220766,
+    "nll": 0.3205379457607946,
+    "brier": 0.17676087726946418
+  },
+  "base_select_oracle": {
+    "base_accuracy": 0.8804119588041196,
+    "oracle_accuracy_inf": 0.9477052294770523,
+    "oracle_accuracy_rmax": 0.9459054094590541,
+    "rmax": 4.0,
+    "total_errors": 1196,
+    "fixable_errors_inf": 673,
+    "fixable_errors_rmax": 655,
+    "fixable_error_share_inf": 0.5627090301003345,
+    "fixable_error_share_rmax": 0.5476588628762542
+  },
+  "step0_cf_select_flip": {
+    "count": 875,
+    "both_correct": 0.6902857142857143,
+    "base_both_correct": 0.6902857142857143,
+    "endpoint_metrics": {
+      "n": 1750,
+      "accuracy": 0.8337142857142857,
+      "macro_f1": 0.8088852887458665,
+      "ece15": 0.03937923534051276,
+      "nll": 0.41578599563780205,
+      "brier": 0.24070129721358174
+    },
+    "high_overlap_false_e": {
+      "false_e_count": 10,
+      "non_e_high_overlap_count": 69,
+      "false_e_rate": 0.14492753623188406
+    },
+    "base_high_overlap_false_e": {
+      "false_e_count": 10,
+      "non_e_high_overlap_count": 69,
+      "false_e_rate": 0.14492753623188406
+    },
+    "oracle_upper_bound": {
+      "base_accuracy": 0.8337142857142857,
+      "oracle_accuracy_inf": 0.9605714285714285,
+      "oracle_accuracy_rmax": 0.9548571428571428,
+      "rmax": 4.0,
+      "total_errors": 291,
+      "fixable_errors_inf": 222,
+      "fixable_errors_rmax": 212,
+      "fixable_error_share_inf": 0.7628865979381443,
+      "fixable_error_share_rmax": 0.7285223367697594
+    }
+  },
+  "best_selected": {
+    "update": 125,
+    "select_metrics": {
+      "n": 10001,
+      "accuracy": 0.8802119788021198,
+      "macro_f1": 0.8802423953627952,
+      "ece15": 0.01698265915441024,
+      "nll": 0.323557843763692,
+      "brier": 0.17795441897988318
+    },
+    "select_mean_kl": 0.002335491357371211,
+    "select_high_overlap_false_e": {
+      "false_e_count": 27,
+      "non_e_high_overlap_count": 327,
+      "false_e_rate": 0.08256880733944955
+    },
+    "cf_select_flip": {
+      "count": 875,
+      "both_correct": 0.6914285714285714,
+      "base_both_correct": 0.6902857142857143,
+      "endpoint_metrics": {
+        "n": 1750,
+        "accuracy": 0.8348571428571429,
+        "macro_f1": 0.8110781663951556,
+        "ece15": 0.05018866561878384,
+        "nll": 0.429442343888255,
+        "brier": 0.24526472287595935
+      },
+      "high_overlap_false_e": {
+        "false_e_count": 9,
+        "non_e_high_overlap_count": 69,
+        "false_e_rate": 0.13043478260869565
+      },
+      "base_high_overlap_false_e": {
+        "false_e_count": 10,
+        "non_e_high_overlap_count": 69,
+        "false_e_rate": 0.14492753623188406
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8337142857142857,
+        "oracle_accuracy_inf": 0.9605714285714285,
+        "oracle_accuracy_rmax": 0.9548571428571428,
+        "rmax": 4.0,
+        "total_errors": 291,
+        "fixable_errors_inf": 222,
+        "fixable_errors_rmax": 212,
+        "fixable_error_share_inf": 0.7628865979381443,
+        "fixable_error_share_rmax": 0.7285223367697594
+      }
+    },
+    "cf_select_equiv": {
+      "count": 360,
+      "both_correct": 0.8416666666666667,
+      "base_both_correct": 0.8305555555555556,
+      "endpoint_metrics": {
+        "n": 720,
+        "accuracy": 0.8902777777777777,
+        "macro_f1": 0.8896416588983417,
+        "ece15": 0.018687011532033608,
+        "nll": 0.28099701090415924,
+        "brier": 0.15864264810243245
+      },
+      "high_overlap_false_e": {
+        "false_e_count": 2,
+        "non_e_high_overlap_count": 22,
+        "false_e_rate": 0.09090909090909091
+      },
+      "base_high_overlap_false_e": {
+        "false_e_count": 3,
+        "non_e_high_overlap_count": 22,
+        "false_e_rate": 0.13636363636363635
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8819444444444444,
+        "oracle_accuracy_inf": 0.9819444444444444,
+        "oracle_accuracy_rmax": 0.9819444444444444,
+        "rmax": 4.0,
+        "total_errors": 85,
+        "fixable_errors_inf": 72,
+        "fixable_errors_rmax": 72,
+        "fixable_error_share_inf": 0.8470588235294118,
+        "fixable_error_share_rmax": 0.8470588235294118
+      }
+    }
+  },
+  "cal_b_temperature": null,
+  "delivered_fallback_to_base": false
+}

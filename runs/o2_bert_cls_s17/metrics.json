@@ -1,0 +1,425 @@
+{
+  "config": {
+    "arch": "transformer",
+    "model_name": "<workspace>/models/bert-base-uncased",
+    "head_mode": "custom",
+    "pooling": "cls",
+    "use_lora": false,
+    "use_dora": false,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.1,
+    "optimizer": "adamw",
+    "gradient_checkpointing": false,
+    "attn_implementation": "sdpa",
+    "hidden_size": 512,
+    "num_layers": 3,
+    "freeze_embeddings": false,
+    "dataset": "multi_nli",
+    "prepared_data_dir": "<workspace>/data",
+    "local_data_dir": null,
+    "val_from_train_ratio": 0.0,
+    "max_train_samples": null,
+    "max_val_samples": null,
+    "max_length": 256,
+    "batch_size": 64,
+    "grad_accum": 1,
+    "epochs": 3,
+    "stop_after_epoch": null,
+    "eval_steps": 2000,
+    "lr": 3e-05,
+    "head_lr": null,
+    "llrd": 1.0,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "dropout": 0.1,
+    "teacher_logits": null,
+    "kd_alpha": 0.1,
+    "kd_temp": 2.0,
+    "amp": "bf16",
+    "num_workers": 2,
+    "seed": 17,
+    "output_dir": "<workspace>/outputs/o2_bert_cls_s17",
+    "resume": false,
+    "save_only_best": true
+  },
+  "device": "cuda",
+  "amp_dtype": "torch.bfloat16",
+  "total_params": 109484547,
+  "trainable_params": 109484547,
+  "trainable_ratio_pct": 100.0,
+  "training_duration_sec": 1180.29,
+  "peak_vram_mb": 7912.1,
+  "primary_val_split": "val_select",
+  "best_primary_val_accuracy": 0.84662,
+  "train_loss_history": [
+    0.55186,
+    0.34398,
+    0.22531
+  ],
+  "val_accuracy_history": {
+    "val_select": [
+      0.83552,
+      0.84332,
+      0.84652
+    ],
+    "cal_a": [],
+    "cal_b": [],
+    "val_matched": [],
+    "val_mismatched": []
+  },
+  "final_eval": {
+    "val_select": {
+      "loss": 0.47457,
+      "accuracy": 0.84662,
+      "macro_f1": 0.84658,
+      "ece15": 0.07686,
+      "nll": 0.47549,
+      "brier": 0.24043,
+      "per_class": {
+        "entailment": {
+          "precision": 0.8653,
+          "recall": 0.8671,
+          "f1": 0.8662,
+          "support": 3334
+        },
+        "neutral": {
+          "precision": 0.8098,
+          "recall": 0.8074,
+          "f1": 0.8086,
+          "support": 3333
+        },
+        "contradiction": {
+          "precision": 0.8645,
+          "recall": 0.8653,
+          "f1": 0.8649,
+          "support": 3334
+        }
+      },
+      "confusion_matrix": [
+        [
+          2891,
+          301,
+          142
+        ],
+        [
+          332,
+          2691,
+          310
+        ],
+        [
+          118,
+          331,
+          2885
+        ]
+      ]
+    },
+    "cal_a": {
+      "loss": 0.45896,
+      "accuracy": 0.84583,
+      "macro_f1": 0.84576,
+      "ece15": 0.0763,
+      "nll": 0.46352,
+      "brier": 0.23758,
+      "per_class": {
+        "entailment": {
+          "precision": 0.8685,
+          "recall": 0.8674,
+          "f1": 0.8679,
+          "support": 1667
+        },
+        "neutral": {
+          "precision": 0.8114,
+          "recall": 0.805,
+          "f1": 0.8082,
+          "support": 1667
+        },
+        "contradiction": {
+          "precision": 0.8573,
+          "recall": 0.865,
+          "f1": 0.8612,
+          "support": 1667
+        }
+      },
+      "confusion_matrix": [
+        [
+          1446,
+          149,
+          72
+        ],
+        [
+          157,
+          1342,
+          168
+        ],
+        [
+          62,
+          163,
+          1442
+        ]
+      ]
+    },
+    "cal_b": {
+      "loss": 0.50204,
+      "accuracy": 0.84,
+      "macro_f1": 0.84005,
+      "ece15": 0.08208,
+      "nll": 0.49375,
+      "brier": 0.24959,
+      "per_class": {
+        "entailment": {
+          "precision": 0.8596,
+          "recall": 0.8529,
+          "f1": 0.8563,
+          "support": 1666
+        },
+        "neutral": {
+          "precision": 0.8026,
+          "recall": 0.8074,
+          "f1": 0.805,
+          "support": 1667
+        },
+        "contradiction": {
+          "precision": 0.8581,
+          "recall": 0.8596,
+          "f1": 0.8589,
+          "support": 1667
+        }
+      },
+      "confusion_matrix": [
+        [
+          1421,
+          168,
+          77
+        ],
+        [
+          161,
+          1346,
+          160
+        ],
+        [
+          71,
+          163,
+          1433
+        ]
+      ]
+    },
+    "val_matched": {
+      "loss": 0.49087,
+      "accuracy": 0.84544,
+      "macro_f1": 0.8449,
+      "ece15": 0.07809,
+      "nll": 0.48988,
+      "brier": 0.24294,
+      "per_class": {
+        "entailment": {
+          "precision": 0.8905,
+          "recall": 0.8439,
+          "f1": 0.8666,
+          "support": 3479
+        },
+        "neutral": {
+          "precision": 0.7902,
+          "recall": 0.8223,
+          "f1": 0.8059,
+          "support": 3123
+        },
+        "contradiction": {
+          "precision": 0.855,
+          "recall": 0.8696,
+          "f1": 0.8622,
+          "support": 3213
+        }
+      },
+      "confusion_matrix": [
+        [
+          2936,
+          403,
+          140
+        ],
+        [
+          221,
+          2568,
+          334
+        ],
+        [
+          140,
+          279,
+          2794
+        ]
+      ]
+    },
+    "val_mismatched": {
+      "loss": 0.47709,
+      "accuracy": 0.84591,
+      "macro_f1": 0.84519,
+      "ece15": 0.0772,
+      "nll": 0.47607,
+      "brier": 0.24085,
+      "per_class": {
+        "entailment": {
+          "precision": 0.8757,
+          "recall": 0.8588,
+          "f1": 0.8672,
+          "support": 3463
+        },
+        "neutral": {
+          "precision": 0.7908,
+          "recall": 0.8118,
+          "f1": 0.8011,
+          "support": 3129
+        },
+        "contradiction": {
+          "precision": 0.8694,
+          "recall": 0.8651,
+          "f1": 0.8673,
+          "support": 3240
+        }
+      },
+      "confusion_matrix": [
+        [
+          2974,
+          374,
+          115
+        ],
+        [
+          283,
+          2540,
+          306
+        ],
+        [
+          139,
+          298,
+          2803
+        ]
+      ]
+    }
+  },
+  "calibration": {
+    "T0": 1.646372,
+    "cal_split": "cal_a",
+    "before": {
+      "n": 5001,
+      "accuracy": 0.8458308338332333,
+      "macro_f1": 0.8457633552857892,
+      "ece15": 0.07630107489091367,
+      "nll": 0.4635241784050159,
+      "brier": 0.23757752560356013
+    },
+    "after": {
+      "n": 5001,
+      "accuracy": 0.8458308338332333,
+      "macro_f1": 0.8457633552857892,
+      "ece15": 0.015875921267442056,
+      "nll": 0.40048637701747375,
+      "brier": 0.22318149821412392
+    },
+    "calibrated_splits": {
+      "val_select": {
+        "metrics_calibrated": {
+          "n": 10001,
+          "accuracy": 0.8466153384661533,
+          "macro_f1": 0.8465829229668786,
+          "ece15": 0.01562567029425915,
+          "nll": 0.406838692597559,
+          "brier": 0.22583055232933763
+        },
+        "oracle_upper_bound": {
+          "base_accuracy": 0.8466153384661533,
+          "oracle_accuracy_inf": 0.9279072092790721,
+          "oracle_accuracy_rmax": 0.926007399260074,
+          "rmax": 4.0,
+          "total_errors": 1534,
+          "fixable_errors_inf": 813,
+          "fixable_errors_rmax": 794,
+          "fixable_error_share_inf": 0.529986962190352,
+          "fixable_error_share_rmax": 0.5176010430247718
+        }
+      },
+      "cal_a": {
+        "metrics_calibrated": {
+          "n": 5001,
+          "accuracy": 0.8458308338332333,
+          "macro_f1": 0.8457633552857892,
+          "ece15": 0.015875921267442056,
+          "nll": 0.40048637701747375,
+          "brier": 0.22318149821412392
+        },
+        "oracle_upper_bound": {
+          "base_accuracy": 0.8458308338332333,
+          "oracle_accuracy_inf": 0.9242151569686062,
+          "oracle_accuracy_rmax": 0.9224155168966207,
+          "rmax": 4.0,
+          "total_errors": 771,
+          "fixable_errors_inf": 392,
+          "fixable_errors_rmax": 383,
+          "fixable_error_share_inf": 0.5084306095979247,
+          "fixable_error_share_rmax": 0.496757457846952
+        }
+      },
+      "cal_b": {
+        "metrics_calibrated": {
+          "n": 5000,
+          "accuracy": 0.84,
+          "macro_f1": 0.8400537317714178,
+          "ece15": 0.022096749508177412,
+          "nll": 0.4188807105697521,
+          "brier": 0.23326555419938522
+        },
+        "oracle_upper_bound": {
+          "base_accuracy": 0.84,
+          "oracle_accuracy_inf": 0.925,
+          "oracle_accuracy_rmax": 0.9224,
+          "rmax": 4.0,
+          "total_errors": 800,
+          "fixable_errors_inf": 425,
+          "fixable_errors_rmax": 412,
+          "fixable_error_share_inf": 0.53125,
+          "fixable_error_share_rmax": 0.515
+        }
+      },
+      "val_matched": {
+        "metrics_calibrated": {
+          "n": 9815,
+          "accuracy": 0.8454406520631687,
+          "macro_f1": 0.8449001563892313,
+          "ece15": 0.013387263009166633,
+          "nll": 0.41485869947488413,
+          "brier": 0.22829242534032615
+        },
+        "oracle_upper_bound": {
+          "base_accuracy": 0.8454406520631687,
+          "oracle_accuracy_inf": 0.9281711665817626,
+          "oracle_accuracy_rmax": 0.9250127356087621,
+          "rmax": 4.0,
+          "total_errors": 1517,
+          "fixable_errors_inf": 812,
+          "fixable_errors_rmax": 781,
+          "fixable_error_share_inf": 0.5352669742913645,
+          "fixable_error_share_rmax": 0.5148319050758076
+        }
+      },
+      "val_mismatched": {
+        "metrics_calibrated": {
+          "n": 9832,
+          "accuracy": 0.8459113100081367,
+          "macro_f1": 0.8451940413349477,
+          "ece15": 0.016789704922335037,
+          "nll": 0.4074778450329525,
+          "brier": 0.22629493755384916
+        },
+        "oracle_upper_bound": {
+          "base_accuracy": 0.8459113100081367,
+          "oracle_accuracy_inf": 0.9283970707892596,
+          "oracle_accuracy_rmax": 0.9262611879576892,
+          "rmax": 4.0,
+          "total_errors": 1515,
+          "fixable_errors_inf": 811,
+          "fixable_errors_rmax": 790,
+          "fixable_error_share_inf": 0.5353135313531353,
+          "fixable_error_share_rmax": 0.5214521452145214
+        }
+      }
+    }
+  }
+}

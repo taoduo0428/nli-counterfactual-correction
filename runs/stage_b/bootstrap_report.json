@@ -1,0 +1,222 @@
+{
+  "MB_C3_cal_s17_vs_base": {
+    "mnli_val_matched": {
+      "delta": 0.00163015792154865,
+      "lower95_one_sided": 0.0,
+      "ci95_two_sided": [
+        -0.00030590706667448463,
+        0.003581705016798436
+      ],
+      "noninferior_margin_003": true
+    },
+    "mnli_val_mismatched": {
+      "delta": -0.0014239218877135883,
+      "lower95_one_sided": -0.003243232343376521,
+      "ci95_two_sided": [
+        -0.003558022459190355,
+        0.0007121782480415098
+      ],
+      "noninferior_margin_003": false
+    }
+  },
+  "MB_C3_cal_s42_vs_base": {
+    "mnli_val_matched": {
+      "delta": 0.0011207335710646969,
+      "lower95_one_sided": -0.0007133394476714562,
+      "ci95_two_sided": [
+        -0.0010199944412889867,
+        0.003273098382552363
+      ],
+      "noninferior_margin_003": true
+    },
+    "mnli_val_mismatched": {
+      "delta": -0.0020341741253051262,
+      "lower95_one_sided": -0.0040650406504065045,
+      "ci95_two_sided": [
+        -0.004473817996949669,
+        0.00040696003408385135
+      ],
+      "noninferior_margin_003": false
+    }
+  },
+  "MB_C3_cal_s2026_vs_base": {
+    "mnli_val_matched": {
+      "delta": 0.0007131940906775344,
+      "lower95_one_sided": -0.0009188408316996279,
+      "ci95_two_sided": [
+        -0.0012255058480938098,
+        0.002748930971288943
+      ],
+      "noninferior_margin_003": true
+    },
+    "mnli_val_mismatched": {
+      "delta": -0.0011187957689178193,
+      "lower95_one_sided": -0.0027559105914671503,
+      "ci95_two_sided": [
+        -0.003151375296553009,
+        0.0009157649009512172
+      ],
+      "noninferior_margin_003": true
+    }
+  },
+  "MB_C3_flip_cal_vs_base": {
+    "mnli_val_matched": {
+      "delta": 0.000815078960774325,
+      "lower95_one_sided": -0.0011221112017747378,
+      "ci95_two_sided": [
+        -0.0015306513310124866,
+        0.0030653690718784477
+      ],
+      "noninferior_margin_003": true
+    },
+    "mnli_val_mismatched": {
+      "delta": -0.0018307567127746134,
+      "lower95_one_sided": -0.003874408007663734,
+      "ci95_two_sided": [
+        -0.004279655107270696,
+        0.0007116026824426768
+      ],
+      "noninferior_margin_003": false
+    }
+  },
+  "MB_B1_flip_vs_base": {
+    "mnli_val_matched": {
+      "delta": 0.001935812531839022,
+      "lower95_one_sided": -0.00020381438714356013,
+      "ci95_two_sided": [
+        -0.0006121309118087911,
+        0.00448384795679201
+      ],
+      "noninferior_margin_003": true
+    },
+    "mnli_val_mismatched": {
+      "delta": -0.0029495524816924327,
+      "lower95_one_sided": -0.005095333703459255,
+      "ci95_two_sided": [
+        -0.005592272496187087,
+        -0.00030480295433237193
+      ],
+      "noninferior_margin_003": false
+    }
+  },
+  "MB_B3_top1_vs_base": {
+    "mnli_val_matched": {
+      "delta": -0.0005094243504839531,
+      "lower95_one_sided": -0.0025450473378804844,
+      "ci95_two_sided": [
+        -0.0028609379789516706,
+        0.0018337408312958435
+      ],
+      "noninferior_margin_003": true
+    },
+    "mnli_val_mismatched": {
+      "delta": -0.0030512611879576893,
+      "lower95_one_sided": -0.005090120587462638,
+      "ci95_two_sided": [
+        -0.005494100369112807,
+        -0.0006096244497734666
+      ],
+      "noninferior_margin_003": false
+    }
+  },
+  "MB_B4_cal_vs_base": {
+    "mnli_val_matched": {
+      "delta": -0.0003056546102903719,
+      "lower95_one_sided": -0.0023472621797809164,
+      "ci95_two_sided": [
+        -0.002751466177586093,
+        0.002136752136752137
+      ],
+      "noninferior_margin_003": true
+    },
+    "mnli_val_mismatched": {
+      "delta": -0.0025427176566314076,
+      "lower95_one_sided": -0.004575960951799878,
+      "ci95_two_sided": [
+        -0.004889975550122249,
+        -0.00010164667615368977
+      ],
+      "noninferior_margin_003": false
+    }
+  },
+  "X1_ET_C3_cal_vs_base": {
+    "mnli_val_matched": {
+      "delta": 0.0020376974019358125,
+      "lower95_one_sided": 0.00040799465547161905,
+      "ci95_two_sided": [
+        0.00010196720248190691,
+        0.003965036512376952
+      ],
+      "noninferior_margin_003": true
+    },
+    "mnli_val_mismatched": {
+      "delta": 0.0016273393002441008,
+      "lower95_one_sided": 0.00020339569116219718,
+      "ci95_two_sided": [
+        -0.00010155428848584975,
+        0.0033519553072625698
+      ],
+      "noninferior_margin_003": true
+    }
+  },
+  "X1_ET_B3_cal_vs_base": {
+    "mnli_val_matched": {
+      "delta": 0.0009169638308711156,
+      "lower95_one_sided": 0.0,
+      "ci95_two_sided": [
+        -0.00020345931708926613,
+        0.0020327424027865304
+      ],
+      "noninferior_margin_003": true
+    },
+    "mnli_val_mismatched": {
+      "delta": 0.0008136696501220504,
+      "lower95_one_sided": 0.0,
+      "ci95_two_sided": [
+        -0.00010455063884899684,
+        0.0018300168518662857
+      ],
+      "noninferior_margin_003": true
+    }
+  },
+  "X2_DB_C3_cal_vs_base": {
+    "mnli_val_matched": {
+      "delta": 0.0009169638308711156,
+      "lower95_one_sided": -0.0006116831481292691,
+      "ci95_two_sided": [
+        -0.0009167770194560456,
+        0.00285046027370261
+      ],
+      "noninferior_margin_003": true
+    },
+    "mnli_val_mismatched": {
+      "delta": 0.0011187957689178193,
+      "lower95_one_sided": -0.0004067955193472239,
+      "ci95_two_sided": [
+        -0.0007116732201702222,
+        0.002948360483562349
+      ],
+      "noninferior_margin_003": true
+    }
+  },
+  "X2_DB_B3_cal_vs_base": {
+    "mnli_val_matched": {
+      "delta": 0.00020376974019358125,
+      "lower95_one_sided": -0.0011213105067232666,
+      "ci95_two_sided": [
+        -0.001423635915642356,
+        0.0018303936890213177
+      ],
+      "noninferior_margin_003": true
+    },
+    "mnli_val_mismatched": {
+      "delta": -0.0004068348250610252,
+      "lower95_one_sided": -0.0015240804714488924,
+      "ci95_two_sided": [
+        -0.0017306321897587295,
+        0.0009165039468713298
+      ],
+      "noninferior_margin_003": true
+    }
+  }
+}

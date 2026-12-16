@@ -1,0 +1,76 @@
+{
+  "updated_at_utc": "2026-12-15T23:52:57.672984+00:00",
+  "tag": "Epoch 3/3 train_loss=0.5185",
+  "completed_epochs": 3,
+  "total_epochs": 3,
+  "global_updates": 17463,
+  "primary_val_split": "val_select",
+  "best_primary_val_accuracy": 0.80322,
+  "train_loss_history": [
+    0.68017,
+    0.54687,
+    0.51853
+  ],
+  "val_accuracy_history": {
+    "val_select": [
+      0.78072,
+      0.79762,
+      0.80322
+    ],
+    "cal_a": [],
+    "cal_b": [],
+    "val_matched": [],
+    "val_mismatched": []
+  },
+  "latest_eval": {
+    "val_select": {
+      "loss": 0.4973,
+      "accuracy": 0.80322,
+      "macro_f1": 0.80305,
+      "ece15": 0.02322,
+      "nll": 0.49822,
+      "brier": 0.28123,
+      "per_class": {
+        "entailment": {
+          "precision": 0.8148,
+          "recall": 0.8341,
+          "f1": 0.8244,
+          "support": 3334
+        },
+        "neutral": {
+          "precision": 0.7783,
+          "recall": 0.7645,
+          "f1": 0.7713,
+          "support": 3333
+        },
+        "contradiction": {
+          "precision": 0.8159,
+          "recall": 0.811,
+          "f1": 0.8135,
+          "support": 3334
+        }
+      },
+      "confusion_matrix": [
+        [
+          2781,
+          337,
+          216
+        ],
+        [
+          391,
+          2548,
+          394
+        ],
+        [
+          241,
+          389,
+          2704
+        ]
+      ]
+    }
+  },
+  "peak_vram_mb": 5659.6,
+  "elapsed_sec_this_session": 1075.55,
+  "has_best_model": true,
+  "has_resume_checkpoint": false
+}
