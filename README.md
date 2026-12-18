@@ -113,11 +113,9 @@ res = verifier.verify_claim_against_evidences(
   - All 97 evaluation, calibration, and 5,000-rep paired bootstrap JSONs (`runs/stage_b/bootstrap_report.json`).
   - Automated model-blind-verified counterfactual datasets (`runs/stage_b/cf_data/cf_full_train.jsonl`, 3,791 pairs + 294-pair audit CSV) and LoRA/DoRA adapters (`adapter_model.safetensors`).
   - All 21 Stage-B correction head checkpoints (`best_correction_head.pt`, ~1.4 MB each).
-- **Large Base Fine-Tuned Checkpoints ([GitHub Release `v1.0-weights`](https://github.com/taoduo0428/nli-counterfactual-correction/releases/tag/v1.0-weights))**:
-  - `deberta_v3_base_s17_best_hf_model.zip` (~704 MB)
-  - `ettin_150m_s17_best_hf_model.zip` (~571 MB)
-  - `modernbert_a2_s17_best_hf_model.zip` (~571 MB)
-  - `modernbert_sf_s17_best_hf_model.zip` (~571 MB)
+- **All 8 Full Fine-Tuned & Baseline Checkpoints ([GitHub Release `v1.0-weights`](https://github.com/taoduo0428/nli-counterfactual-correction/releases/tag/v1.0-weights))**:
+  - Modern backbones: `deberta_v3_base_s17_best_hf_model.zip` (712 MB), `ettin_150m_s17_best_hf_model.zip` (574 MB), `modernbert_a2_s17_best_hf_model.zip` (574 MB), `modernbert_sf_s17_best_hf_model.zip` (574 MB)
+  - Historical baselines: `o1_bilstm_s17_best_model.zip` (215 MB), `o2_bert_cls_s17_best_model.zip` (418 MB), `o3_bert_mean_s17_best_model.zip` (418 MB), `o4_bert_lora_s17_best_model.zip` (419 MB)
   - `SHA256SUMS.txt`
 
 > **Upstream Licenses**: Code in this repository is MIT-licensed. Derived counterfactual pairs in `runs/stage_b/cf_data/` originate from MNLI (mixed upstream licenses: CC-BY-3.0, CC-BY-SA-3.0, MIT) and `Qwen/Qwen2.5-7B-Instruct` (Apache-2.0); fine-tuned base weights inherit their respective base-model licenses (`ModernBERT`: Apache-2.0, `Ettin-150m`: MIT, `DeBERTa-v3`: MIT).

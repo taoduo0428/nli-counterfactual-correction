@@ -1,0 +1,1477 @@
+=== [Batch 2B-1] Training c3_mean_cal_s17 (variant=c3_mean_scalar) ===
+2026-12-16 09:29:30,656 - INFO - Loading frozen base from <workspace>/outputs/modernbert_a2_s17/best_hf_model (T0=1.25543)
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 7451.45it/s]
+2026-12-16 09:29:32,292 - INFO - Variant=c3_mean_scalar | Trainable head params=359659 | AMP=torch.bfloat16
+2026-12-16 09:29:35,649 - INFO - Train CF pairs: flip=2674 (rejected=0), equiv=1117 (rejected=0)
+2026-12-16 09:29:56,143 - INFO - Step 0 select: base_acc=0.8804 macro_f1=0.8804 | oracle_rmax=0.9459 (fixable_share=0.5476588628762542)
+2026-12-16 09:30:33,452 - INFO - Update 125 | select acc=0.8799 f1=0.8799 kl=0.00293 | flip_both=0.6937 | fe=0.1449 | pass=True
+2026-12-16 09:30:50,532 - INFO - Update 168 | select acc=0.8782 f1=0.8782 kl=0.00932 | flip_both=0.6869 | fe=0.1304 | pass=True
+2026-12-16 09:31:11,937 - INFO - Update 250 | select acc=0.8798 f1=0.8795 kl=0.01328 | flip_both=0.7051 | fe=0.1449 | pass=False
+2026-12-16 09:31:34,256 - INFO - Update 336 | select acc=0.8794 f1=0.8793 kl=0.00886 | flip_both=0.6949 | fe=0.1304 | pass=True
+2026-12-16 09:31:49,774 - INFO - Update 375 | select acc=0.8785 f1=0.8785 kl=0.00880 | flip_both=0.6891 | fe=0.1304 | pass=True
+2026-12-16 09:32:15,977 - INFO - Update 500 | select acc=0.8791 f1=0.8791 kl=0.00931 | flip_both=0.6937 | fe=0.1304 | pass=True
+2026-12-16 09:32:26,733 - INFO - Update 504 | select acc=0.8786 f1=0.8786 kl=0.00897 | flip_both=0.6914 | fe=0.1304 | pass=True
+2026-12-16 09:32:53,876 - INFO - Update 625 | select acc=0.8792 f1=0.8792 kl=0.01030 | flip_both=0.6903 | fe=0.1304 | pass=False
+2026-12-16 09:33:10,625 - INFO - Update 672 | select acc=0.8785 f1=0.8785 kl=0.01053 | flip_both=0.6937 | fe=0.1304 | pass=False
+2026-12-16 09:33:31,710 - INFO - Update 750 | select acc=0.8791 f1=0.8790 kl=0.01070 | flip_both=0.6983 | fe=0.1304 | pass=False
+2026-12-16 09:33:54,139 - INFO - Update 840 | select acc=0.8785 f1=0.8784 kl=0.01044 | flip_both=0.6983 | fe=0.1304 | pass=False
+2026-12-16 09:34:17,564 - INFO - Saved Stage-B summary to <workspace>/outputs/stage_b/c3_mean_cal_s17/correction_summary.json
+=== [Batch 2B-1] 8-benchmark eval for c3_mean_cal_s17 ===
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 7516.77it/s]
+{
+  "hf_model_dir": "<workspace>/outputs/modernbert_a2_s17/best_hf_model",
+  "correction_ckpt": "<workspace>/outputs/stage_b/c3_mean_cal_s17/best_correction_head.pt",
+  "T0": 1.255433,
+  "T_E": 1.325328872827289,
+  "benchmarks": {
+    "mnli_val_matched": {
+      "n": 9815,
+      "accuracy": 0.8845644421803363,
+      "macro_f1": 0.8839966207883484,
+      "ece15": 0.008391552115626323,
+      "nll": 0.3118983661869296,
+      "brier": 0.172617923112363,
+      "negation_count": 2476,
+      "negation_accuracy": 0.8913570274636511,
+      "high_overlap_false_e": {
+        "false_e_count": 16,
+        "non_e_high_overlap_count": 350,
+        "false_e_rate": 0.045714285714285714
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8829342842587876,
+        "oracle_accuracy_inf": 0.9476311767702497,
+        "oracle_accuracy_rmax": 0.9448802852776362,
+        "rmax": 4.0,
+        "total_errors": 1149,
+        "fixable_errors_inf": 635,
+        "fixable_errors_rmax": 608,
+        "fixable_error_share_inf": 0.5526544821583986,
+        "fixable_error_share_rmax": 0.5291557876414273
+      },
+      "instances_per_sec": 487.24
+    },
+    "mnli_val_mismatched": {
+      "n": 9832,
+      "accuracy": 0.8870016273393002,
+      "macro_f1": 0.8864612127625264,
+      "ece15": 0.007859879483849613,
+      "nll": 0.3057370406006823,
+      "brier": 0.16657062961420052,
+      "negation_count": 2633,
+      "negation_accuracy": 0.899354348651728,
+      "high_overlap_false_e": {
+        "false_e_count": 28,
+        "non_e_high_overlap_count": 412,
+        "false_e_rate": 0.06796116504854369
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8884255492270138,
+        "oracle_accuracy_inf": 0.9502644426362896,
+        "oracle_accuracy_rmax": 0.9463995117982099,
+        "rmax": 4.0,
+        "total_errors": 1097,
+        "fixable_errors_inf": 608,
+        "fixable_errors_rmax": 570,
+        "fixable_error_share_inf": 0.5542388331814039,
+        "fixable_error_share_rmax": 0.5195989061075661
+      },
+      "instances_per_sec": 803.78
+    },
+    "anli_test_r1": {
+      "n": 1000,
+      "accuracy": 0.316,
+      "macro_f1": 0.3147147294651698,
+      "ece15": 0.4018346623508872,
+      "nll": 1.6676263110172498,
+      "brier": 0.9424989036891436,
+      "negation_count": 119,
+      "negation_accuracy": 0.17647058823529413,
+      "high_overlap_false_e": {
+        "false_e_count": 9,
+        "non_e_high_overlap_count": 16,
+        "false_e_rate": 0.5625
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.315,
+        "oracle_accuracy_inf": 0.653,
+        "oracle_accuracy_rmax": 0.615,
+        "rmax": 4.0,
+        "total_errors": 685,
+        "fixable_errors_inf": 338,
+        "fixable_errors_rmax": 300,
+        "fixable_error_share_inf": 0.49343065693430654,
+        "fixable_error_share_rmax": 0.43795620437956206
+      },
+      "instances_per_sec": 509.8
+    },
+    "anli_test_r2": {
+      "n": 1000,
+      "accuracy": 0.283,
+      "macro_f1": 0.2791236856648652,
+      "ece15": 0.4282693049178457,
+      "nll": 1.7438429429996622,
+      "brier": 0.9792783466762721,
+      "negation_count": 147,
+      "negation_accuracy": 0.2653061224489796,
+      "high_overlap_false_e": {
+        "false_e_count": 2,
+        "non_e_high_overlap_count": 5,
+        "false_e_rate": 0.4
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.284,
+        "oracle_accuracy_inf": 0.641,
+        "oracle_accuracy_rmax": 0.6,
+        "rmax": 4.0,
+        "total_errors": 716,
+        "fixable_errors_inf": 357,
+        "fixable_errors_rmax": 316,
+        "fixable_error_share_inf": 0.49860335195530725,
+        "fixable_error_share_rmax": 0.441340782122905
+      },
+      "instances_per_sec": 508.99
+    },
+    "anli_test_r3": {
+      "n": 1200,
+      "accuracy": 0.2891666666666667,
+      "macro_f1": 0.2812605667140055,
+      "ece15": 0.42475458585069703,
+      "nll": 1.760767701317711,
+      "brier": 0.9870477863951931,
+      "negation_count": 399,
+      "negation_accuracy": 0.2832080200501253,
+      "high_overlap_false_e": {
+        "false_e_count": 3,
+        "non_e_high_overlap_count": 9,
+        "false_e_rate": 0.3333333333333333
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.2833333333333333,
+        "oracle_accuracy_inf": 0.6208333333333333,
+        "oracle_accuracy_rmax": 0.5783333333333334,
+        "rmax": 4.0,
+        "total_errors": 860,
+        "fixable_errors_inf": 405,
+        "fixable_errors_rmax": 354,
+        "fixable_error_share_inf": 0.47093023255813954,
+        "fixable_error_share_rmax": 0.4116279069767442
+      },
+      "instances_per_sec": 521.61
+    },
+    "hans_validation": {
+      "primary_argmax_then_collapse": {
+        "rule": "argmax_then_collapse",
+        "overall_accuracy": 0.7190333333333333,
+        "entailment_accuracy": 0.969,
+        "non_entailment_accuracy": 0.4690666666666667,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.5871,
+            "entailment_accuracy": 0.998,
+            "non_entailment_accuracy": 0.1762
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.9418,
+            "entailment_accuracy": 0.93,
+            "non_entailment_accuracy": 0.9536
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.6282,
+            "entailment_accuracy": 0.979,
+            "non_entailment_accuracy": 0.2774
+          }
+        }
+      },
+      "secondary_probability_collapse": {
+        "rule": "probability_collapse",
+        "overall_accuracy": 0.7292,
+        "entailment_accuracy": 0.9534666666666667,
+        "non_entailment_accuracy": 0.5049333333333333,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.6102,
+            "entailment_accuracy": 0.996,
+            "non_entailment_accuracy": 0.2244
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.9342,
+            "entailment_accuracy": 0.8996,
+            "non_entailment_accuracy": 0.9688
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.6432,
+            "entailment_accuracy": 0.9648,
+            "non_entailment_accuracy": 0.3216
+          }
+        }
+      },
+      "instances_per_sec": 2663.68
+    },
+    "chaosnli_snli": {
+      "n": 1514,
+      "accuracy": 0.6770145310435931,
+      "macro_f1": 0.6609888983942566,
+      "ece15": 0.10785486616791361,
+      "nll": 0.7477481523473891,
+      "brier": 0.44162083054420825,
+      "soft_ece15": 0.1795787763396441,
+      "soft_nll": 0.9528197085725801,
+      "human_kl": 0.39967872171313706,
+      "human_jsd": 0.08266926708619067,
+      "instances_per_sec": 472.03
+    },
+    "chaosnli_mnli_m": {
+      "n": 1599,
+      "accuracy": 0.6066291432145091,
+      "macro_f1": 0.6071942398530775,
+      "ece15": 0.1874968026066251,
+      "nll": 1.016163955561108,
+      "brier": 0.5870908498506091,
+      "soft_ece15": 0.2681103782715878,
+      "soft_nll": 1.300116328291446,
+      "human_kl": 0.5572042563906259,
+      "human_jsd": 0.09721051111719484,
+      "instances_per_sec": 674.38
+    }
+  }
+}
+=== [Batch 2B-1] Training b0_ce_only_s17 (variant=top1_align) ===
+2026-12-16 09:36:26,890 - INFO - Loading frozen base from <workspace>/outputs/modernbert_a2_s17/best_hf_model (T0=1.25543)
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 7411.85it/s]
+2026-12-16 09:36:28,505 - INFO - Variant=top1_align | Trainable head params=361089 | AMP=torch.bfloat16
+2026-12-16 09:36:31,654 - INFO - Train CF pairs: flip=2674 (rejected=0), equiv=1117 (rejected=0)
+2026-12-16 09:36:52,724 - INFO - Step 0 select: base_acc=0.8804 macro_f1=0.8804 | oracle_rmax=0.9459 (fixable_share=0.5476588628762542)
+2026-12-16 09:37:34,199 - INFO - Update 125 | select acc=0.8801 f1=0.8802 kl=0.00498 | flip_both=0.6903 | fe=0.1304 | pass=True
+2026-12-16 09:37:51,990 - INFO - Update 168 | select acc=0.8791 f1=0.8791 kl=0.00836 | flip_both=0.6926 | fe=0.1449 | pass=True
+2026-12-16 09:38:14,204 - INFO - Update 250 | select acc=0.8792 f1=0.8789 kl=0.01393 | flip_both=0.7029 | fe=0.1449 | pass=True
+2026-12-16 09:38:37,256 - INFO - Update 336 | select acc=0.8787 f1=0.8787 kl=0.00862 | flip_both=0.6926 | fe=0.1304 | pass=True
+2026-12-16 09:38:53,300 - INFO - Update 375 | select acc=0.8786 f1=0.8785 kl=0.01453 | flip_both=0.6937 | fe=0.1449 | pass=True
+2026-12-16 09:39:20,334 - INFO - Update 500 | select acc=0.8780 f1=0.8781 kl=0.01589 | flip_both=0.6880 | fe=0.1159 | pass=True
+2026-12-16 09:39:31,501 - INFO - Update 504 | select acc=0.8779 f1=0.8780 kl=0.01601 | flip_both=0.6834 | fe=0.1159 | pass=True
+2026-12-16 09:39:59,656 - INFO - Update 625 | select acc=0.8768 f1=0.8769 kl=0.02427 | flip_both=0.6903 | fe=0.1159 | pass=False
+2026-12-16 09:40:17,026 - INFO - Update 672 | select acc=0.8766 f1=0.8766 kl=0.02503 | flip_both=0.6926 | fe=0.1159 | pass=False
+2026-12-16 09:40:38,813 - INFO - Update 750 | select acc=0.8767 f1=0.8767 kl=0.02841 | flip_both=0.6903 | fe=0.1159 | pass=False
+2026-12-16 09:41:01,882 - INFO - Update 840 | select acc=0.8769 f1=0.8768 kl=0.02549 | flip_both=0.6914 | fe=0.1159 | pass=False
+2026-12-16 09:41:02,771 - INFO - Saved Stage-B summary to <workspace>/outputs/stage_b/b0_ce_only_s17/correction_summary.json
+=== [Batch 2B-1] 8-benchmark eval for b0_ce_only_s17 ===
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 7014.91it/s]
+{
+  "hf_model_dir": "<workspace>/outputs/modernbert_a2_s17/best_hf_model",
+  "correction_ckpt": "<workspace>/outputs/stage_b/b0_ce_only_s17/best_correction_head.pt",
+  "T0": 1.255433,
+  "T_E": 1.0,
+  "benchmarks": {
+    "mnli_val_matched": {
+      "n": 9815,
+      "accuracy": 0.8863983698420784,
+      "macro_f1": 0.8855468795709572,
+      "ece15": 0.024877861002679497,
+      "nll": 0.309786845388908,
+      "brier": 0.17055762818679537,
+      "negation_count": 2476,
+      "negation_accuracy": 0.8929725363489499,
+      "high_overlap_false_e": {
+        "false_e_count": 18,
+        "non_e_high_overlap_count": 350,
+        "false_e_rate": 0.05142857142857143
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8829342842587876,
+        "oracle_accuracy_inf": 0.9476311767702497,
+        "oracle_accuracy_rmax": 0.9448802852776362,
+        "rmax": 4.0,
+        "total_errors": 1149,
+        "fixable_errors_inf": 635,
+        "fixable_errors_rmax": 608,
+        "fixable_error_share_inf": 0.5526544821583986,
+        "fixable_error_share_rmax": 0.5291557876414273
+      },
+      "instances_per_sec": 478.16
+    },
+    "mnli_val_mismatched": {
+      "n": 9832,
+      "accuracy": 0.8866965012205045,
+      "macro_f1": 0.8859978103917464,
+      "ece15": 0.022124455319259932,
+      "nll": 0.3075928684783527,
+      "brier": 0.1671128347348966,
+      "negation_count": 2633,
+      "negation_accuracy": 0.8985947588302317,
+      "high_overlap_false_e": {
+        "false_e_count": 31,
+        "non_e_high_overlap_count": 412,
+        "false_e_rate": 0.07524271844660194
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8884255492270138,
+        "oracle_accuracy_inf": 0.9502644426362896,
+        "oracle_accuracy_rmax": 0.9463995117982099,
+        "rmax": 4.0,
+        "total_errors": 1097,
+        "fixable_errors_inf": 608,
+        "fixable_errors_rmax": 570,
+        "fixable_error_share_inf": 0.5542388331814039,
+        "fixable_error_share_rmax": 0.5195989061075661
+      },
+      "instances_per_sec": 798.58
+    },
+    "anli_test_r1": {
+      "n": 1000,
+      "accuracy": 0.324,
+      "macro_f1": 0.32356192952133356,
+      "ece15": 0.4326694699506288,
+      "nll": 1.9202405404999772,
+      "brier": 0.994414506567462,
+      "negation_count": 119,
+      "negation_accuracy": 0.19327731092436976,
+      "high_overlap_false_e": {
+        "false_e_count": 9,
+        "non_e_high_overlap_count": 16,
+        "false_e_rate": 0.5625
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.315,
+        "oracle_accuracy_inf": 0.653,
+        "oracle_accuracy_rmax": 0.615,
+        "rmax": 4.0,
+        "total_errors": 685,
+        "fixable_errors_inf": 338,
+        "fixable_errors_rmax": 300,
+        "fixable_error_share_inf": 0.49343065693430654,
+        "fixable_error_share_rmax": 0.43795620437956206
+      },
+      "instances_per_sec": 504.41
+    },
+    "anli_test_r2": {
+      "n": 1000,
+      "accuracy": 0.286,
+      "macro_f1": 0.2848542029432009,
+      "ece15": 0.45905349503443654,
+      "nll": 1.9822000427454016,
+      "brier": 1.0276651968696286,
+      "negation_count": 147,
+      "negation_accuracy": 0.2653061224489796,
+      "high_overlap_false_e": {
+        "false_e_count": 2,
+        "non_e_high_overlap_count": 5,
+        "false_e_rate": 0.4
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.284,
+        "oracle_accuracy_inf": 0.641,
+        "oracle_accuracy_rmax": 0.6,
+        "rmax": 4.0,
+        "total_errors": 716,
+        "fixable_errors_inf": 357,
+        "fixable_errors_rmax": 316,
+        "fixable_error_share_inf": 0.49860335195530725,
+        "fixable_error_share_rmax": 0.441340782122905
+      },
+      "instances_per_sec": 510.93
+    },
+    "anli_test_r3": {
+      "n": 1200,
+      "accuracy": 0.29,
+      "macro_f1": 0.28555181375042743,
+      "ece15": 0.4530793879030284,
+      "nll": 1.9680924670621895,
+      "brier": 1.0245213266536701,
+      "negation_count": 399,
+      "negation_accuracy": 0.2832080200501253,
+      "high_overlap_false_e": {
+        "false_e_count": 3,
+        "non_e_high_overlap_count": 9,
+        "false_e_rate": 0.3333333333333333
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.2833333333333333,
+        "oracle_accuracy_inf": 0.6208333333333333,
+        "oracle_accuracy_rmax": 0.5783333333333334,
+        "rmax": 4.0,
+        "total_errors": 860,
+        "fixable_errors_inf": 405,
+        "fixable_errors_rmax": 354,
+        "fixable_error_share_inf": 0.47093023255813954,
+        "fixable_error_share_rmax": 0.4116279069767442
+      },
+      "instances_per_sec": 520.1
+    },
+    "hans_validation": {
+      "primary_argmax_then_collapse": {
+        "rule": "argmax_then_collapse",
+        "overall_accuracy": 0.7032333333333334,
+        "entailment_accuracy": 0.9784,
+        "non_entailment_accuracy": 0.42806666666666665,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.5463,
+            "entailment_accuracy": 0.9992,
+            "non_entailment_accuracy": 0.0934
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.944,
+            "entailment_accuracy": 0.9478,
+            "non_entailment_accuracy": 0.9402
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.6194,
+            "entailment_accuracy": 0.9882,
+            "non_entailment_accuracy": 0.2506
+          }
+        }
+      },
+      "secondary_probability_collapse": {
+        "rule": "probability_collapse",
+        "overall_accuracy": 0.7104666666666667,
+        "entailment_accuracy": 0.9685333333333334,
+        "non_entailment_accuracy": 0.4524,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.5609,
+            "entailment_accuracy": 0.9984,
+            "non_entailment_accuracy": 0.1234
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.9414,
+            "entailment_accuracy": 0.9274,
+            "non_entailment_accuracy": 0.9554
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.6291,
+            "entailment_accuracy": 0.9798,
+            "non_entailment_accuracy": 0.2784
+          }
+        }
+      },
+      "instances_per_sec": 2587.9
+    },
+    "chaosnli_snli": {
+      "n": 1514,
+      "accuracy": 0.6697490092470277,
+      "macro_f1": 0.6551338614527031,
+      "ece15": 0.15406662230331067,
+      "nll": 0.8059713760460283,
+      "brier": 0.4641465317684053,
+      "soft_ece15": 0.22378260645126308,
+      "soft_nll": 1.0560656952267684,
+      "human_kl": 0.5029247083673253,
+      "human_jsd": 0.09399230976305821,
+      "instances_per_sec": 463.84
+    },
+    "chaosnli_mnli_m": {
+      "n": 1599,
+      "accuracy": 0.616635397123202,
+      "macro_f1": 0.6150350451847799,
+      "ece15": 0.21203946175627225,
+      "nll": 1.1042049448625024,
+      "brier": 0.5906530980663568,
+      "soft_ece15": 0.29551105969152613,
+      "soft_nll": 1.457937966790402,
+      "human_kl": 0.7150258948895816,
+      "human_jsd": 0.10958056558585592,
+      "instances_per_sec": 664.74
+    }
+  }
+}
+=== [Batch 2B-1] Training b1_flip_s17 (variant=top1_align) ===
+2026-12-16 09:43:14,407 - INFO - Loading frozen base from <workspace>/outputs/modernbert_a2_s17/best_hf_model (T0=1.25543)
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 7352.07it/s]
+2026-12-16 09:43:16,088 - INFO - Variant=top1_align | Trainable head params=361089 | AMP=torch.bfloat16
+2026-12-16 09:43:19,227 - INFO - Train CF pairs: flip=2674 (rejected=0), equiv=1117 (rejected=0)
+2026-12-16 09:43:40,097 - INFO - Step 0 select: base_acc=0.8804 macro_f1=0.8804 | oracle_rmax=0.9459 (fixable_share=0.5476588628762542)
+2026-12-16 09:44:18,647 - INFO - Update 125 | select acc=0.8792 f1=0.8793 kl=0.00502 | flip_both=0.6914 | fe=0.1304 | pass=True
+2026-12-16 09:44:36,302 - INFO - Update 168 | select acc=0.8779 f1=0.8779 kl=0.01033 | flip_both=0.6869 | fe=0.1304 | pass=True
+2026-12-16 09:44:58,674 - INFO - Update 250 | select acc=0.8782 f1=0.8778 kl=0.02155 | flip_both=0.7029 | fe=0.1449 | pass=True
+2026-12-16 09:45:21,721 - INFO - Update 336 | select acc=0.8789 f1=0.8788 kl=0.01237 | flip_both=0.6960 | fe=0.1304 | pass=True
+2026-12-16 09:45:37,739 - INFO - Update 375 | select acc=0.8784 f1=0.8782 kl=0.02413 | flip_both=0.7040 | fe=0.1304 | pass=True
+2026-12-16 09:46:04,682 - INFO - Update 500 | select acc=0.8787 f1=0.8787 kl=0.02439 | flip_both=0.6937 | fe=0.1159 | pass=True
+2026-12-16 09:46:15,873 - INFO - Update 504 | select acc=0.8791 f1=0.8792 kl=0.02536 | flip_both=0.6926 | fe=0.1159 | pass=True
+2026-12-16 09:46:44,253 - INFO - Update 625 | select acc=0.8778 f1=0.8778 kl=0.03314 | flip_both=0.7017 | fe=0.1159 | pass=True
+2026-12-16 09:47:01,676 - INFO - Update 672 | select acc=0.8771 f1=0.8771 kl=0.03422 | flip_both=0.7017 | fe=0.1159 | pass=False
+2026-12-16 09:47:23,636 - INFO - Update 750 | select acc=0.8769 f1=0.8769 kl=0.03710 | flip_both=0.7017 | fe=0.1159 | pass=False
+2026-12-16 09:47:46,788 - INFO - Update 840 | select acc=0.8775 f1=0.8774 kl=0.03646 | flip_both=0.7017 | fe=0.1304 | pass=True
+2026-12-16 09:47:47,675 - INFO - Saved Stage-B summary to <workspace>/outputs/stage_b/b1_flip_s17/correction_summary.json
+=== [Batch 2B-1] 8-benchmark eval for b1_flip_s17 ===
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 8109.59it/s]
+{
+  "hf_model_dir": "<workspace>/outputs/modernbert_a2_s17/best_hf_model",
+  "correction_ckpt": "<workspace>/outputs/stage_b/b1_flip_s17/best_correction_head.pt",
+  "T0": 1.255433,
+  "T_E": 1.0,
+  "benchmarks": {
+    "mnli_val_matched": {
+      "n": 9815,
+      "accuracy": 0.8848700967906266,
+      "macro_f1": 0.8841065335112427,
+      "ece15": 0.02939409942255855,
+      "nll": 0.3204412798668966,
+      "brier": 0.17368748663337397,
+      "negation_count": 2476,
+      "negation_accuracy": 0.8933764135702746,
+      "high_overlap_false_e": {
+        "false_e_count": 16,
+        "non_e_high_overlap_count": 350,
+        "false_e_rate": 0.045714285714285714
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8829342842587876,
+        "oracle_accuracy_inf": 0.9476311767702497,
+        "oracle_accuracy_rmax": 0.9448802852776362,
+        "rmax": 4.0,
+        "total_errors": 1149,
+        "fixable_errors_inf": 635,
+        "fixable_errors_rmax": 608,
+        "fixable_error_share_inf": 0.5526544821583986,
+        "fixable_error_share_rmax": 0.5291557876414273
+      },
+      "instances_per_sec": 481.69
+    },
+    "mnli_val_mismatched": {
+      "n": 9832,
+      "accuracy": 0.8854759967453214,
+      "macro_f1": 0.884767060147408,
+      "ece15": 0.028410414077598412,
+      "nll": 0.3172681919592394,
+      "brier": 0.16985973305294813,
+      "negation_count": 2633,
+      "negation_accuracy": 0.8989745537409799,
+      "high_overlap_false_e": {
+        "false_e_count": 29,
+        "non_e_high_overlap_count": 412,
+        "false_e_rate": 0.0703883495145631
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8884255492270138,
+        "oracle_accuracy_inf": 0.9502644426362896,
+        "oracle_accuracy_rmax": 0.9463995117982099,
+        "rmax": 4.0,
+        "total_errors": 1097,
+        "fixable_errors_inf": 608,
+        "fixable_errors_rmax": 570,
+        "fixable_error_share_inf": 0.5542388331814039,
+        "fixable_error_share_rmax": 0.5195989061075661
+      },
+      "instances_per_sec": 798.03
+    },
+    "anli_test_r1": {
+      "n": 1000,
+      "accuracy": 0.321,
+      "macro_f1": 0.32014538347728433,
+      "ece15": 0.4408173415170288,
+      "nll": 2.0166934149299873,
+      "brier": 1.0028475017591756,
+      "negation_count": 119,
+      "negation_accuracy": 0.18487394957983194,
+      "high_overlap_false_e": {
+        "false_e_count": 9,
+        "non_e_high_overlap_count": 16,
+        "false_e_rate": 0.5625
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.315,
+        "oracle_accuracy_inf": 0.653,
+        "oracle_accuracy_rmax": 0.615,
+        "rmax": 4.0,
+        "total_errors": 685,
+        "fixable_errors_inf": 338,
+        "fixable_errors_rmax": 300,
+        "fixable_error_share_inf": 0.49343065693430654,
+        "fixable_error_share_rmax": 0.43795620437956206
+      },
+      "instances_per_sec": 502.73
+    },
+    "anli_test_r2": {
+      "n": 1000,
+      "accuracy": 0.288,
+      "macro_f1": 0.2858977164979181,
+      "ece15": 0.460304257432307,
+      "nll": 2.073561034752109,
+      "brier": 1.0347953703253465,
+      "negation_count": 147,
+      "negation_accuracy": 0.2653061224489796,
+      "high_overlap_false_e": {
+        "false_e_count": 2,
+        "non_e_high_overlap_count": 5,
+        "false_e_rate": 0.4
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.284,
+        "oracle_accuracy_inf": 0.641,
+        "oracle_accuracy_rmax": 0.6,
+        "rmax": 4.0,
+        "total_errors": 716,
+        "fixable_errors_inf": 357,
+        "fixable_errors_rmax": 316,
+        "fixable_error_share_inf": 0.49860335195530725,
+        "fixable_error_share_rmax": 0.441340782122905
+      },
+      "instances_per_sec": 508.75
+    },
+    "anli_test_r3": {
+      "n": 1200,
+      "accuracy": 0.29,
+      "macro_f1": 0.28327789268287773,
+      "ece15": 0.459936598444202,
+      "nll": 2.06213919599306,
+      "brier": 1.034976882760417,
+      "negation_count": 399,
+      "negation_accuracy": 0.2907268170426065,
+      "high_overlap_false_e": {
+        "false_e_count": 3,
+        "non_e_high_overlap_count": 9,
+        "false_e_rate": 0.3333333333333333
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.2833333333333333,
+        "oracle_accuracy_inf": 0.6208333333333333,
+        "oracle_accuracy_rmax": 0.5783333333333334,
+        "rmax": 4.0,
+        "total_errors": 860,
+        "fixable_errors_inf": 405,
+        "fixable_errors_rmax": 354,
+        "fixable_error_share_inf": 0.47093023255813954,
+        "fixable_error_share_rmax": 0.4116279069767442
+      },
+      "instances_per_sec": 517.18
+    },
+    "hans_validation": {
+      "primary_argmax_then_collapse": {
+        "rule": "argmax_then_collapse",
+        "overall_accuracy": 0.7304666666666667,
+        "entailment_accuracy": 0.958,
+        "non_entailment_accuracy": 0.5029333333333333,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.6141,
+            "entailment_accuracy": 0.9968,
+            "non_entailment_accuracy": 0.2314
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.9325,
+            "entailment_accuracy": 0.9054,
+            "non_entailment_accuracy": 0.9596
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.6448,
+            "entailment_accuracy": 0.9718,
+            "non_entailment_accuracy": 0.3178
+          }
+        }
+      },
+      "secondary_probability_collapse": {
+        "rule": "probability_collapse",
+        "overall_accuracy": 0.7350666666666666,
+        "entailment_accuracy": 0.9462,
+        "non_entailment_accuracy": 0.5239333333333334,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.6295,
+            "entailment_accuracy": 0.9958,
+            "non_entailment_accuracy": 0.2632
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.9257,
+            "entailment_accuracy": 0.8814,
+            "non_entailment_accuracy": 0.97
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.65,
+            "entailment_accuracy": 0.9614,
+            "non_entailment_accuracy": 0.3386
+          }
+        }
+      },
+      "instances_per_sec": 2572.07
+    },
+    "chaosnli_snli": {
+      "n": 1514,
+      "accuracy": 0.6723910171730515,
+      "macro_f1": 0.6563803228564531,
+      "ece15": 0.15064613832859414,
+      "nll": 0.8175846293157395,
+      "brier": 0.4649083292096515,
+      "soft_ece15": 0.21820228099702216,
+      "soft_nll": 1.0698478334302768,
+      "human_kl": 0.5167068465708335,
+      "human_jsd": 0.09424572966144633,
+      "instances_per_sec": 465.11
+    },
+    "chaosnli_mnli_m": {
+      "n": 1599,
+      "accuracy": 0.6110068792995622,
+      "macro_f1": 0.6103086157281622,
+      "ece15": 0.2242435119612876,
+      "nll": 1.1704764604452977,
+      "brier": 0.6044233154506516,
+      "soft_ece15": 0.3052249497631123,
+      "soft_nll": 1.5369039199052714,
+      "human_kl": 0.7939918480044516,
+      "human_jsd": 0.11535250518227967,
+      "instances_per_sec": 671.42
+    }
+  }
+}
+=== [Batch 2B-1] Training b2_flip_js_s17 (variant=top1_align) ===
+2026-12-16 09:49:58,552 - INFO - Loading frozen base from <workspace>/outputs/modernbert_a2_s17/best_hf_model (T0=1.25543)
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 8079.48it/s]
+2026-12-16 09:50:00,187 - INFO - Variant=top1_align | Trainable head params=361089 | AMP=torch.bfloat16
+2026-12-16 09:50:03,362 - INFO - Train CF pairs: flip=2674 (rejected=0), equiv=1117 (rejected=0)
+2026-12-16 09:50:24,315 - INFO - Step 0 select: base_acc=0.8804 macro_f1=0.8804 | oracle_rmax=0.9459 (fixable_share=0.5476588628762542)
+2026-12-16 09:51:03,031 - INFO - Update 125 | select acc=0.8793 f1=0.8794 kl=0.00380 | flip_both=0.6891 | fe=0.1304 | pass=True
+2026-12-16 09:51:20,821 - INFO - Update 168 | select acc=0.8771 f1=0.8772 kl=0.00888 | flip_both=0.6857 | fe=0.1304 | pass=False
+2026-12-16 09:51:43,186 - INFO - Update 250 | select acc=0.8780 f1=0.8775 kl=0.02205 | flip_both=0.7006 | fe=0.1449 | pass=True
+2026-12-16 09:52:09,526 - INFO - Update 336 | select acc=0.8789 f1=0.8787 kl=0.01517 | flip_both=0.7029 | fe=0.1304 | pass=True
+2026-12-16 09:52:25,672 - INFO - Update 375 | select acc=0.8782 f1=0.8779 kl=0.02430 | flip_both=0.6994 | fe=0.1304 | pass=True
+2026-12-16 09:52:52,823 - INFO - Update 500 | select acc=0.8783 f1=0.8784 kl=0.02320 | flip_both=0.6880 | fe=0.1159 | pass=True
+2026-12-16 09:53:04,125 - INFO - Update 504 | select acc=0.8791 f1=0.8792 kl=0.02341 | flip_both=0.6880 | fe=0.1159 | pass=True
+2026-12-16 09:53:32,631 - INFO - Update 625 | select acc=0.8764 f1=0.8764 kl=0.03683 | flip_both=0.6857 | fe=0.1159 | pass=False
+2026-12-16 09:53:50,132 - INFO - Update 672 | select acc=0.8754 f1=0.8754 kl=0.03745 | flip_both=0.6869 | fe=0.1159 | pass=False
+2026-12-16 09:54:11,838 - INFO - Update 750 | select acc=0.8761 f1=0.8761 kl=0.04016 | flip_both=0.6891 | fe=0.1159 | pass=False
+2026-12-16 09:54:34,999 - INFO - Update 840 | select acc=0.8771 f1=0.8770 kl=0.03885 | flip_both=0.6869 | fe=0.1304 | pass=False
+2026-12-16 09:54:35,866 - INFO - Saved Stage-B summary to <workspace>/outputs/stage_b/b2_flip_js_s17/correction_summary.json
+=== [Batch 2B-1] 8-benchmark eval for b2_flip_js_s17 ===
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 8032.83it/s]
+{
+  "hf_model_dir": "<workspace>/outputs/modernbert_a2_s17/best_hf_model",
+  "correction_ckpt": "<workspace>/outputs/stage_b/b2_flip_js_s17/best_correction_head.pt",
+  "T0": 1.255433,
+  "T_E": 1.0,
+  "benchmarks": {
+    "mnli_val_matched": {
+      "n": 9815,
+      "accuracy": 0.8836474783494651,
+      "macro_f1": 0.8829279335802361,
+      "ece15": 0.02171898698360298,
+      "nll": 0.314828502429147,
+      "brier": 0.1730465396963797,
+      "negation_count": 2476,
+      "negation_accuracy": 0.8921647819063004,
+      "high_overlap_false_e": {
+        "false_e_count": 19,
+        "non_e_high_overlap_count": 350,
+        "false_e_rate": 0.054285714285714284
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8829342842587876,
+        "oracle_accuracy_inf": 0.9476311767702497,
+        "oracle_accuracy_rmax": 0.9448802852776362,
+        "rmax": 4.0,
+        "total_errors": 1149,
+        "fixable_errors_inf": 635,
+        "fixable_errors_rmax": 608,
+        "fixable_error_share_inf": 0.5526544821583986,
+        "fixable_error_share_rmax": 0.5291557876414273
+      },
+      "instances_per_sec": 481.87
+    },
+    "mnli_val_mismatched": {
+      "n": 9832,
+      "accuracy": 0.8856794141578519,
+      "macro_f1": 0.8850495562387494,
+      "ece15": 0.020885614859593983,
+      "nll": 0.30911113686454805,
+      "brier": 0.16768659996484647,
+      "negation_count": 2633,
+      "negation_accuracy": 0.899354348651728,
+      "high_overlap_false_e": {
+        "false_e_count": 27,
+        "non_e_high_overlap_count": 412,
+        "false_e_rate": 0.06553398058252427
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8884255492270138,
+        "oracle_accuracy_inf": 0.9502644426362896,
+        "oracle_accuracy_rmax": 0.9463995117982099,
+        "rmax": 4.0,
+        "total_errors": 1097,
+        "fixable_errors_inf": 608,
+        "fixable_errors_rmax": 570,
+        "fixable_error_share_inf": 0.5542388331814039,
+        "fixable_error_share_rmax": 0.5195989061075661
+      },
+      "instances_per_sec": 813.51
+    },
+    "anli_test_r1": {
+      "n": 1000,
+      "accuracy": 0.324,
+      "macro_f1": 0.32340017062481013,
+      "ece15": 0.43145018373408883,
+      "nll": 1.9315572747254484,
+      "brier": 0.9933817601923465,
+      "negation_count": 119,
+      "negation_accuracy": 0.17647058823529413,
+      "high_overlap_false_e": {
+        "false_e_count": 9,
+        "non_e_high_overlap_count": 16,
+        "false_e_rate": 0.5625
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.315,
+        "oracle_accuracy_inf": 0.653,
+        "oracle_accuracy_rmax": 0.615,
+        "rmax": 4.0,
+        "total_errors": 685,
+        "fixable_errors_inf": 338,
+        "fixable_errors_rmax": 300,
+        "fixable_error_share_inf": 0.49343065693430654,
+        "fixable_error_share_rmax": 0.43795620437956206
+      },
+      "instances_per_sec": 506.06
+    },
+    "anli_test_r2": {
+      "n": 1000,
+      "accuracy": 0.283,
+      "macro_f1": 0.2798933760153704,
+      "ece15": 0.45838759028611825,
+      "nll": 1.9857580000547035,
+      "brier": 1.0250137422007088,
+      "negation_count": 147,
+      "negation_accuracy": 0.2653061224489796,
+      "high_overlap_false_e": {
+        "false_e_count": 2,
+        "non_e_high_overlap_count": 5,
+        "false_e_rate": 0.4
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.284,
+        "oracle_accuracy_inf": 0.641,
+        "oracle_accuracy_rmax": 0.6,
+        "rmax": 4.0,
+        "total_errors": 716,
+        "fixable_errors_inf": 357,
+        "fixable_errors_rmax": 316,
+        "fixable_error_share_inf": 0.49860335195530725,
+        "fixable_error_share_rmax": 0.441340782122905
+      },
+      "instances_per_sec": 514.52
+    },
+    "anli_test_r3": {
+      "n": 1200,
+      "accuracy": 0.29,
+      "macro_f1": 0.28275373475585225,
+      "ece15": 0.4539157184418282,
+      "nll": 1.9816729697120437,
+      "brier": 1.0274757439512692,
+      "negation_count": 399,
+      "negation_accuracy": 0.2832080200501253,
+      "high_overlap_false_e": {
+        "false_e_count": 3,
+        "non_e_high_overlap_count": 9,
+        "false_e_rate": 0.3333333333333333
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.2833333333333333,
+        "oracle_accuracy_inf": 0.6208333333333333,
+        "oracle_accuracy_rmax": 0.5783333333333334,
+        "rmax": 4.0,
+        "total_errors": 860,
+        "fixable_errors_inf": 405,
+        "fixable_errors_rmax": 354,
+        "fixable_error_share_inf": 0.47093023255813954,
+        "fixable_error_share_rmax": 0.4116279069767442
+      },
+      "instances_per_sec": 520.33
+    },
+    "hans_validation": {
+      "primary_argmax_then_collapse": {
+        "rule": "argmax_then_collapse",
+        "overall_accuracy": 0.7176,
+        "entailment_accuracy": 0.9688666666666667,
+        "non_entailment_accuracy": 0.4663333333333333,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.5826,
+            "entailment_accuracy": 0.9974,
+            "non_entailment_accuracy": 0.1678
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.9381,
+            "entailment_accuracy": 0.9288,
+            "non_entailment_accuracy": 0.9474
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.6321,
+            "entailment_accuracy": 0.9804,
+            "non_entailment_accuracy": 0.2838
+          }
+        }
+      },
+      "secondary_probability_collapse": {
+        "rule": "probability_collapse",
+        "overall_accuracy": 0.7245333333333334,
+        "entailment_accuracy": 0.9564666666666667,
+        "non_entailment_accuracy": 0.4926,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.5997,
+            "entailment_accuracy": 0.9968,
+            "non_entailment_accuracy": 0.2026
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.9324,
+            "entailment_accuracy": 0.9038,
+            "non_entailment_accuracy": 0.961
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.6415,
+            "entailment_accuracy": 0.9688,
+            "non_entailment_accuracy": 0.3142
+          }
+        }
+      },
+      "instances_per_sec": 2601.01
+    },
+    "chaosnli_snli": {
+      "n": 1514,
+      "accuracy": 0.6756935270805813,
+      "macro_f1": 0.6595214508359495,
+      "ece15": 0.13757683477522936,
+      "nll": 0.7950463651041421,
+      "brier": 0.4581670151689733,
+      "soft_ece15": 0.2077221452111607,
+      "soft_nll": 1.0337307255062071,
+      "human_kl": 0.48058973864676396,
+      "human_jsd": 0.09097444861722322,
+      "instances_per_sec": 464.27
+    },
+    "chaosnli_mnli_m": {
+      "n": 1599,
+      "accuracy": 0.6091307066916823,
+      "macro_f1": 0.6090227726862657,
+      "ece15": 0.21587248034242185,
+      "nll": 1.119733488064529,
+      "brier": 0.6000324327105797,
+      "soft_ece15": 0.296141833626531,
+      "soft_nll": 1.4631159405653358,
+      "human_kl": 0.7202038686645156,
+      "human_jsd": 0.11059614387074672,
+      "instances_per_sec": 619.84
+    }
+  }
+}
+=== [Batch 2B-1] Training d4_uniform_align_s17 (variant=top1_align) ===
+2026-12-16 09:56:45,656 - INFO - Loading frozen base from <workspace>/outputs/modernbert_a2_s17/best_hf_model (T0=1.25543)
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 7608.56it/s]
+2026-12-16 09:56:47,278 - INFO - Variant=top1_align | Trainable head params=164481 | AMP=torch.bfloat16
+2026-12-16 09:56:50,396 - INFO - Train CF pairs: flip=2674 (rejected=0), equiv=1117 (rejected=0)
+2026-12-16 09:57:11,405 - INFO - Step 0 select: base_acc=0.8804 macro_f1=0.8804 | oracle_rmax=0.9459 (fixable_share=0.5476588628762542)
+2026-12-16 09:57:49,972 - INFO - Update 125 | select acc=0.8800 f1=0.8800 kl=0.00215 | flip_both=0.6926 | fe=0.1449 | pass=True
+2026-12-16 09:58:07,967 - INFO - Update 168 | select acc=0.8773 f1=0.8774 kl=0.00725 | flip_both=0.6869 | fe=0.1304 | pass=False
+2026-12-16 09:58:30,309 - INFO - Update 250 | select acc=0.8786 f1=0.8781 kl=0.02027 | flip_both=0.7017 | fe=0.1449 | pass=False
+2026-12-16 09:58:53,132 - INFO - Update 336 | select acc=0.8790 f1=0.8790 kl=0.00799 | flip_both=0.6926 | fe=0.1304 | pass=True
+2026-12-16 09:59:09,355 - INFO - Update 375 | select acc=0.8792 f1=0.8791 kl=0.01025 | flip_both=0.6960 | fe=0.1304 | pass=False
+2026-12-16 09:59:36,682 - INFO - Update 500 | select acc=0.8797 f1=0.8797 kl=0.01042 | flip_both=0.6834 | fe=0.1159 | pass=False
+2026-12-16 09:59:48,123 - INFO - Update 504 | select acc=0.8796 f1=0.8797 kl=0.01043 | flip_both=0.6823 | fe=0.1159 | pass=False
+2026-12-16 10:00:16,609 - INFO - Update 625 | select acc=0.8784 f1=0.8785 kl=0.01193 | flip_both=0.6880 | fe=0.1159 | pass=False
+2026-12-16 10:00:33,899 - INFO - Update 672 | select acc=0.8782 f1=0.8782 kl=0.01149 | flip_both=0.6880 | fe=0.1159 | pass=False
+2026-12-16 10:00:55,703 - INFO - Update 750 | select acc=0.8788 f1=0.8788 kl=0.01153 | flip_both=0.6926 | fe=0.1159 | pass=False
+2026-12-16 10:01:19,175 - INFO - Update 840 | select acc=0.8797 f1=0.8796 kl=0.00934 | flip_both=0.6914 | fe=0.1304 | pass=True
+2026-12-16 10:01:20,124 - INFO - Saved Stage-B summary to <workspace>/outputs/stage_b/d4_uniform_align_s17/correction_summary.json
+=== [Batch 2B-1] 8-benchmark eval for d4_uniform_align_s17 ===
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 8238.41it/s]
+{
+  "hf_model_dir": "<workspace>/outputs/modernbert_a2_s17/best_hf_model",
+  "correction_ckpt": "<workspace>/outputs/stage_b/d4_uniform_align_s17/best_correction_head.pt",
+  "T0": 1.255433,
+  "T_E": 1.0,
+  "benchmarks": {
+    "mnli_val_matched": {
+      "n": 9815,
+      "accuracy": 0.8833418237391747,
+      "macro_f1": 0.8828374918742327,
+      "ece15": 0.01916782105301145,
+      "nll": 0.3153023982278052,
+      "brier": 0.17363448674098794,
+      "negation_count": 2476,
+      "negation_accuracy": 0.8909531502423264,
+      "high_overlap_false_e": {
+        "false_e_count": 16,
+        "non_e_high_overlap_count": 350,
+        "false_e_rate": 0.045714285714285714
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8829342842587876,
+        "oracle_accuracy_inf": 0.9476311767702497,
+        "oracle_accuracy_rmax": 0.9448802852776362,
+        "rmax": 4.0,
+        "total_errors": 1149,
+        "fixable_errors_inf": 635,
+        "fixable_errors_rmax": 608,
+        "fixable_error_share_inf": 0.5526544821583986,
+        "fixable_error_share_rmax": 0.5291557876414273
+      },
+      "instances_per_sec": 483.68
+    },
+    "mnli_val_mismatched": {
+      "n": 9832,
+      "accuracy": 0.8871033360455655,
+      "macro_f1": 0.8866146221203235,
+      "ece15": 0.016058597142150844,
+      "nll": 0.30898509054220946,
+      "brier": 0.1673422745099079,
+      "negation_count": 2633,
+      "negation_accuracy": 0.9016331181162173,
+      "high_overlap_false_e": {
+        "false_e_count": 28,
+        "non_e_high_overlap_count": 412,
+        "false_e_rate": 0.06796116504854369
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8884255492270138,
+        "oracle_accuracy_inf": 0.9502644426362896,
+        "oracle_accuracy_rmax": 0.9463995117982099,
+        "rmax": 4.0,
+        "total_errors": 1097,
+        "fixable_errors_inf": 608,
+        "fixable_errors_rmax": 570,
+        "fixable_error_share_inf": 0.5542388331814039,
+        "fixable_error_share_rmax": 0.5195989061075661
+      },
+      "instances_per_sec": 806.69
+    },
+    "anli_test_r1": {
+      "n": 1000,
+      "accuracy": 0.319,
+      "macro_f1": 0.3179134398082127,
+      "ece15": 0.42557088548926064,
+      "nll": 1.8701008191097974,
+      "brier": 0.978509113971668,
+      "negation_count": 119,
+      "negation_accuracy": 0.17647058823529413,
+      "high_overlap_false_e": {
+        "false_e_count": 9,
+        "non_e_high_overlap_count": 16,
+        "false_e_rate": 0.5625
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.315,
+        "oracle_accuracy_inf": 0.653,
+        "oracle_accuracy_rmax": 0.615,
+        "rmax": 4.0,
+        "total_errors": 685,
+        "fixable_errors_inf": 338,
+        "fixable_errors_rmax": 300,
+        "fixable_error_share_inf": 0.49343065693430654,
+        "fixable_error_share_rmax": 0.43795620437956206
+      },
+      "instances_per_sec": 508.83
+    },
+    "anli_test_r2": {
+      "n": 1000,
+      "accuracy": 0.285,
+      "macro_f1": 0.2820240398347229,
+      "ece15": 0.44894060634406785,
+      "nll": 1.9343454830762987,
+      "brier": 1.013170546190073,
+      "negation_count": 147,
+      "negation_accuracy": 0.2653061224489796,
+      "high_overlap_false_e": {
+        "false_e_count": 2,
+        "non_e_high_overlap_count": 5,
+        "false_e_rate": 0.4
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.284,
+        "oracle_accuracy_inf": 0.641,
+        "oracle_accuracy_rmax": 0.6,
+        "rmax": 4.0,
+        "total_errors": 716,
+        "fixable_errors_inf": 357,
+        "fixable_errors_rmax": 316,
+        "fixable_error_share_inf": 0.49860335195530725,
+        "fixable_error_share_rmax": 0.441340782122905
+      },
+      "instances_per_sec": 513.63
+    },
+    "anli_test_r3": {
+      "n": 1200,
+      "accuracy": 0.2891666666666667,
+      "macro_f1": 0.28093237735728144,
+      "ece15": 0.44709976361260273,
+      "nll": 1.9459489307423792,
+      "brier": 1.0222639872191124,
+      "negation_count": 399,
+      "negation_accuracy": 0.2907268170426065,
+      "high_overlap_false_e": {
+        "false_e_count": 3,
+        "non_e_high_overlap_count": 9,
+        "false_e_rate": 0.3333333333333333
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.2833333333333333,
+        "oracle_accuracy_inf": 0.6208333333333333,
+        "oracle_accuracy_rmax": 0.5783333333333334,
+        "rmax": 4.0,
+        "total_errors": 860,
+        "fixable_errors_inf": 405,
+        "fixable_errors_rmax": 354,
+        "fixable_error_share_inf": 0.47093023255813954,
+        "fixable_error_share_rmax": 0.4116279069767442
+      },
+      "instances_per_sec": 521.75
+    },
+    "hans_validation": {
+      "primary_argmax_then_collapse": {
+        "rule": "argmax_then_collapse",
+        "overall_accuracy": 0.7238,
+        "entailment_accuracy": 0.9650666666666666,
+        "non_entailment_accuracy": 0.4825333333333333,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.5978,
+            "entailment_accuracy": 0.9968,
+            "non_entailment_accuracy": 0.1988
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.94,
+            "entailment_accuracy": 0.9234,
+            "non_entailment_accuracy": 0.9566
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.6336,
+            "entailment_accuracy": 0.975,
+            "non_entailment_accuracy": 0.2922
+          }
+        }
+      },
+      "secondary_probability_collapse": {
+        "rule": "probability_collapse",
+        "overall_accuracy": 0.7313333333333333,
+        "entailment_accuracy": 0.9516666666666667,
+        "non_entailment_accuracy": 0.511,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.6158,
+            "entailment_accuracy": 0.9956,
+            "non_entailment_accuracy": 0.236
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.9328,
+            "entailment_accuracy": 0.8952,
+            "non_entailment_accuracy": 0.9704
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.6454,
+            "entailment_accuracy": 0.9642,
+            "non_entailment_accuracy": 0.3266
+          }
+        }
+      },
+      "instances_per_sec": 2589.64
+    },
+    "chaosnli_snli": {
+      "n": 1514,
+      "accuracy": 0.6809775429326288,
+      "macro_f1": 0.6638906887795938,
+      "ece15": 0.1272710072435881,
+      "nll": 0.7783948290503246,
+      "brier": 0.45074213290034915,
+      "soft_ece15": 0.20016904513122014,
+      "soft_nll": 1.01628549454103,
+      "human_kl": 0.4631445076815869,
+      "human_jsd": 0.08896722579273388,
+      "instances_per_sec": 465.26
+    },
+    "chaosnli_mnli_m": {
+      "n": 1599,
+      "accuracy": 0.6016260162601627,
+      "macro_f1": 0.6030166275264315,
+      "ece15": 0.2144963969485239,
+      "nll": 1.1349648194108823,
+      "brier": 0.6097018567054772,
+      "soft_ece15": 0.2946464907571543,
+      "soft_nll": 1.4533710701257847,
+      "human_kl": 0.7104589982249644,
+      "human_jsd": 0.11002745382087892,
+      "instances_per_sec": 674.31
+    }
+  }
+}
+=== [Batch 2B-1] Training d5_no_neg_s17 (variant=top1_align) ===
+2026-12-16 10:03:36,288 - INFO - Loading frozen base from <workspace>/outputs/modernbert_a2_s17/best_hf_model (T0=1.25543)
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 7505.27it/s]
+2026-12-16 10:03:37,898 - INFO - Variant=top1_align | Trainable head params=360833 | AMP=torch.bfloat16
+2026-12-16 10:03:40,988 - INFO - Train CF pairs: flip=2674 (rejected=0), equiv=1117 (rejected=0)
+2026-12-16 10:04:02,037 - INFO - Step 0 select: base_acc=0.8804 macro_f1=0.8804 | oracle_rmax=0.9459 (fixable_share=0.5476588628762542)
+2026-12-16 10:04:40,824 - INFO - Update 125 | select acc=0.8802 f1=0.8802 kl=0.00234 | flip_both=0.6914 | fe=0.1304 | pass=True
+2026-12-16 10:04:58,498 - INFO - Update 168 | select acc=0.8765 f1=0.8766 kl=0.00900 | flip_both=0.6891 | fe=0.1304 | pass=False
+2026-12-16 10:05:20,674 - INFO - Update 250 | select acc=0.8781 f1=0.8776 kl=0.02147 | flip_both=0.7040 | fe=0.1449 | pass=False
+2026-12-16 10:05:43,838 - INFO - Update 336 | select acc=0.8786 f1=0.8784 kl=0.01294 | flip_both=0.6983 | fe=0.1304 | pass=False
+2026-12-16 10:05:59,978 - INFO - Update 375 | select acc=0.8784 f1=0.8782 kl=0.01663 | flip_both=0.6903 | fe=0.1449 | pass=False
+2026-12-16 10:06:27,296 - INFO - Update 500 | select acc=0.8799 f1=0.8800 kl=0.01254 | flip_both=0.6903 | fe=0.1304 | pass=False
+2026-12-16 10:06:38,622 - INFO - Update 504 | select acc=0.8798 f1=0.8799 kl=0.01249 | flip_both=0.6834 | fe=0.1159 | pass=False
+2026-12-16 10:07:10,201 - INFO - Update 625 | select acc=0.8799 f1=0.8799 kl=0.01261 | flip_both=0.6914 | fe=0.1304 | pass=False
+2026-12-16 10:07:27,678 - INFO - Update 672 | select acc=0.8796 f1=0.8797 kl=0.01202 | flip_both=0.6914 | fe=0.1304 | pass=False
+2026-12-16 10:07:49,610 - INFO - Update 750 | select acc=0.8799 f1=0.8799 kl=0.01181 | flip_both=0.6926 | fe=0.1449 | pass=False
+2026-12-16 10:08:12,968 - INFO - Update 840 | select acc=0.8816 f1=0.8816 kl=0.01011 | flip_both=0.6994 | fe=0.1449 | pass=False
+2026-12-16 10:08:13,848 - INFO - Saved Stage-B summary to <workspace>/outputs/stage_b/d5_no_neg_s17/correction_summary.json
+=== [Batch 2B-1] 8-benchmark eval for d5_no_neg_s17 ===
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 7265.05it/s]
+{
+  "hf_model_dir": "<workspace>/outputs/modernbert_a2_s17/best_hf_model",
+  "correction_ckpt": "<workspace>/outputs/stage_b/d5_no_neg_s17/best_correction_head.pt",
+  "T0": 1.255433,
+  "T_E": 1.0,
+  "benchmarks": {
+    "mnli_val_matched": {
+      "n": 9815,
+      "accuracy": 0.8814060112073357,
+      "macro_f1": 0.8810908483578638,
+      "ece15": 0.015012628247834621,
+      "nll": 0.3154041726902558,
+      "brier": 0.1743267903127259,
+      "negation_count": 2476,
+      "negation_accuracy": 0.8865105008077544,
+      "high_overlap_false_e": {
+        "false_e_count": 19,
+        "non_e_high_overlap_count": 350,
+        "false_e_rate": 0.054285714285714284
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8829342842587876,
+        "oracle_accuracy_inf": 0.9476311767702497,
+        "oracle_accuracy_rmax": 0.9448802852776362,
+        "rmax": 4.0,
+        "total_errors": 1149,
+        "fixable_errors_inf": 635,
+        "fixable_errors_rmax": 608,
+        "fixable_error_share_inf": 0.5526544821583986,
+        "fixable_error_share_rmax": 0.5291557876414273
+      },
+      "instances_per_sec": 479.63
+    },
+    "mnli_val_mismatched": {
+      "n": 9832,
+      "accuracy": 0.8870016273393002,
+      "macro_f1": 0.8867179031428599,
+      "ece15": 0.014073413089568321,
+      "nll": 0.30840029817901654,
+      "brier": 0.16751155918212768,
+      "negation_count": 2633,
+      "negation_accuracy": 0.9020129130269654,
+      "high_overlap_false_e": {
+        "false_e_count": 30,
+        "non_e_high_overlap_count": 412,
+        "false_e_rate": 0.07281553398058252
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.8884255492270138,
+        "oracle_accuracy_inf": 0.9502644426362896,
+        "oracle_accuracy_rmax": 0.9463995117982099,
+        "rmax": 4.0,
+        "total_errors": 1097,
+        "fixable_errors_inf": 608,
+        "fixable_errors_rmax": 570,
+        "fixable_error_share_inf": 0.5542388331814039,
+        "fixable_error_share_rmax": 0.5195989061075661
+      },
+      "instances_per_sec": 803.53
+    },
+    "anli_test_r1": {
+      "n": 1000,
+      "accuracy": 0.313,
+      "macro_f1": 0.3114851160932259,
+      "ece15": 0.4260755093959204,
+      "nll": 1.8291542967758105,
+      "brier": 0.9772121026444125,
+      "negation_count": 119,
+      "negation_accuracy": 0.17647058823529413,
+      "high_overlap_false_e": {
+        "false_e_count": 9,
+        "non_e_high_overlap_count": 16,
+        "false_e_rate": 0.5625
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.315,
+        "oracle_accuracy_inf": 0.653,
+        "oracle_accuracy_rmax": 0.615,
+        "rmax": 4.0,
+        "total_errors": 685,
+        "fixable_errors_inf": 338,
+        "fixable_errors_rmax": 300,
+        "fixable_error_share_inf": 0.49343065693430654,
+        "fixable_error_share_rmax": 0.43795620437956206
+      },
+      "instances_per_sec": 496.37
+    },
+    "anli_test_r2": {
+      "n": 1000,
+      "accuracy": 0.283,
+      "macro_f1": 0.2794941810625574,
+      "ece15": 0.4466749543619618,
+      "nll": 1.901026045569383,
+      "brier": 1.0094345720483733,
+      "negation_count": 147,
+      "negation_accuracy": 0.2653061224489796,
+      "high_overlap_false_e": {
+        "false_e_count": 2,
+        "non_e_high_overlap_count": 5,
+        "false_e_rate": 0.4
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.284,
+        "oracle_accuracy_inf": 0.641,
+        "oracle_accuracy_rmax": 0.6,
+        "rmax": 4.0,
+        "total_errors": 716,
+        "fixable_errors_inf": 357,
+        "fixable_errors_rmax": 316,
+        "fixable_error_share_inf": 0.49860335195530725,
+        "fixable_error_share_rmax": 0.441340782122905
+      },
+      "instances_per_sec": 512.77
+    },
+    "anli_test_r3": {
+      "n": 1200,
+      "accuracy": 0.2825,
+      "macro_f1": 0.27192855617508066,
+      "ece15": 0.4489778844060903,
+      "nll": 1.9149183220063568,
+      "brier": 1.0223218388267192,
+      "negation_count": 399,
+      "negation_accuracy": 0.2731829573934837,
+      "high_overlap_false_e": {
+        "false_e_count": 3,
+        "non_e_high_overlap_count": 9,
+        "false_e_rate": 0.3333333333333333
+      },
+      "oracle_upper_bound": {
+        "base_accuracy": 0.2833333333333333,
+        "oracle_accuracy_inf": 0.6208333333333333,
+        "oracle_accuracy_rmax": 0.5783333333333334,
+        "rmax": 4.0,
+        "total_errors": 860,
+        "fixable_errors_inf": 405,
+        "fixable_errors_rmax": 354,
+        "fixable_error_share_inf": 0.47093023255813954,
+        "fixable_error_share_rmax": 0.4116279069767442
+      },
+      "instances_per_sec": 520.32
+    },
+    "hans_validation": {
+      "primary_argmax_then_collapse": {
+        "rule": "argmax_then_collapse",
+        "overall_accuracy": 0.7053666666666667,
+        "entailment_accuracy": 0.9754666666666667,
+        "non_entailment_accuracy": 0.4352666666666667,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.5509,
+            "entailment_accuracy": 0.9982,
+            "non_entailment_accuracy": 0.1036
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.9442,
+            "entailment_accuracy": 0.9428,
+            "non_entailment_accuracy": 0.9456
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.621,
+            "entailment_accuracy": 0.9854,
+            "non_entailment_accuracy": 0.2566
+          }
+        }
+      },
+      "secondary_probability_collapse": {
+        "rule": "probability_collapse",
+        "overall_accuracy": 0.7151666666666666,
+        "entailment_accuracy": 0.9637333333333333,
+        "non_entailment_accuracy": 0.4666,
+        "by_heuristic": {
+          "constituent": {
+            "count": 10000,
+            "accuracy": 0.5717,
+            "entailment_accuracy": 0.9978,
+            "non_entailment_accuracy": 0.1456
+          },
+          "lexical_overlap": {
+            "count": 10000,
+            "accuracy": 0.9397,
+            "entailment_accuracy": 0.9178,
+            "non_entailment_accuracy": 0.9616
+          },
+          "subsequence": {
+            "count": 10000,
+            "accuracy": 0.6341,
+            "entailment_accuracy": 0.9756,
+            "non_entailment_accuracy": 0.2926
+          }
+        }
+      },
+      "instances_per_sec": 2551.92
+    },
+    "chaosnli_snli": {
+      "n": 1514,
+      "accuracy": 0.6829590488771466,
+      "macro_f1": 0.6655923494987355,
+      "ece15": 0.12432648614715848,
+      "nll": 0.7642782709583839,
+      "brier": 0.4452759352911226,
+      "soft_ece15": 0.1981595440432352,
+      "soft_nll": 1.0034045382498695,
+      "human_kl": 0.45026355139042645,
+      "human_jsd": 0.08757034097197895,
+      "instances_per_sec": 463.21
+    },
+    "chaosnli_mnli_m": {
+      "n": 1599,
+      "accuracy": 0.5853658536585366,
+      "macro_f1": 0.5888778427398891,
+      "ece15": 0.22677873875195667,
+      "nll": 1.1363986768727359,
+      "brier": 0.6192768136969986,
+      "soft_ece15": 0.2971352115474539,
+      "soft_nll": 1.433986405037953,
+      "human_kl": 0.6910743331371325,
+      "human_jsd": 0.10945302916576026,
+      "instances_per_sec": 666.81
+    }
+  }
+}
+=== STAGE-B BATCH 2B-1 ALL DONE ===
